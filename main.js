@@ -1,6 +1,8 @@
 const generateBtn = document.getElementById('generate-btn');
+const themeBtn = document.getElementById('theme-btn');
 const lottoNumbers = document.querySelectorAll('.number');
 
+// Generate Lotto Numbers
 generateBtn.addEventListener('click', () => {
     const numbers = new Set();
     while (numbers.size < 6) {
@@ -13,6 +15,7 @@ generateBtn.addEventListener('click', () => {
     lottoNumbers.forEach((number, index) => {
         number.textContent = sortedNumbers[index];
         number.style.backgroundColor = getNumberColor(sortedNumbers[index]);
+        number.style.color = '#fff'; // White text for better contrast on colored balls
     });
 });
 
@@ -29,3 +32,18 @@ function getNumberColor(number) {
         return '#b0d840'; // Green
     }
 }
+
+// Dark Mode Toggle Logic
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+const currentTheme = localStorage.getItem('theme') || 'light';
+setTheme(currentTheme);
+
+themeBtn.addEventListener('click', () => {
+    const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+});
